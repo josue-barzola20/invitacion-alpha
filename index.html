@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convocatoria · Equipo Alpha 1.ª Generación</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       VARIABLES DE TEMA (CSS Custom Properties)
+       Tema por defecto: Gala Verde y Dorado
+    ===================================================================== */
+    :root,
+    [data-theme="gala"] {
+      --bg-page: #072A21;
+      --bg-page-gradient: radial-gradient(circle at 20% 10%, #135B48 0%, #0A3A2D 45%, #062119 100%);
+      --surface-primary: #0E4B3B;
+      --surface-deep: #0A3A2D;
+      --surface-cream: #FAF5E8;
+      --surface-cream-2: #F2E8CD;
+      --surface-card: #FFFFFF;
+      --accent: #D4A853;
+      --accent-light: #E6C27A;
+      --accent-secondary: #D96B4F;
+      --accent-text: #1B160C;
+      --text-on-dark: #FAF5E8;
+      --text-on-dark-muted: #D5CBB3;
+      --text-on-light: #1C2623;
+      --text-on-light-muted: #55615C;
+      --border-gold: rgba(212, 168, 83, 0.45);
+      --border-light: rgba(14, 75, 59, 0.14);
+      --chip-bg: #F6F1E4;
+      --chip-selected-bg: #0E4B3B;
+      --chip-selected-text: #FAF5E8;
+      --chip-selected-border: #D4A853;
+      --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --shadow-soft: 0 10px 28px rgba(10, 58, 45, 0.12);
+      --particle-color: #E6C27A;
+      --focus-ring: 0 0 0 3px rgba(212, 168, 83, 0.55);
+      --topbar-bg: rgba(7, 35, 27, 0.88);
+    }
+
+    /* Tema alternativo: Alpha Clásico (Rojo y Negro) */
+    [data-theme="clasico"] {
+      --bg-page: #0F0F10;
+      --bg-page-gradient: radial-gradient(circle at 20% 10%, #2C1212 0%, #141414 48%, #0B0B0C 100%);
+      --surface-primary: #1A1A1B;
+      --surface-deep: #141414;
+      --surface-cream: #FAF8F6;
+      --surface-cream-2: #EFEAE4;
+      --surface-card: #FFFFFF;
+      --accent: #E02020;
+      --accent-light: #FF4D4D;
+      --accent-secondary: #2B2B2B;
+      --accent-text: #FFFFFF;
+      --text-on-dark: #FAF8F6;
+      --text-on-dark-muted: #CFCAC4;
+      --text-on-light: #18181A;
+      --text-on-light-muted: #5A5A60;
+      --border-gold: rgba(224, 32, 32, 0.45);
+      --border-light: rgba(20, 20, 20, 0.14);
+      --chip-bg: #F4F1EE;
+      --chip-selected-bg: #141414;
+      --chip-selected-text: #FFFFFF;
+      --chip-selected-border: #E02020;
+      --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.6);
+      --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.12);
+      --particle-color: #FF4D4D;
+      --focus-ring: 0 0 0 3px rgba(224, 32, 32, 0.55);
+      --topbar-bg: rgba(14, 14, 16, 0.9);
+    }
+
+    /* =====================================================================
+       RESET Y BASE
+    ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      background-image: var(--bg-page-gradient);
+      background-attachment: fixed;
+      color: var(--text-on-dark);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Canvas de partículas y confeti */
+    #particlesCanvas,
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #particlesCanvas {
+      z-index: 1;
+    }
+    #confettiCanvas {
+      z-index: 60;
+    }
+
+    /* =====================================================================
+       BARRA SUPERIOR DE ORGANIZADOR
+    ===================================================================== */
+    .organizer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 0.65rem 1rem;
+    }
+
+    .organizer-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .org-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+
+    .org-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .org-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .org-tab-btn {
+      background: transparent;
+      color: var(--text-on-dark-muted);
+      border: 1px solid transparent;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .org-tab-btn:hover {
+      color: var(--text-on-dark);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .org-tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent-light);
+    }
+
+    .org-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .org-ghost-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-on-dark);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .org-ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--accent-light);
+    }
+
+    /* Botón flotante para volver a mostrar la barra */
+    .show-bar-fab {
+      position: fixed;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 45;
+      background: var(--topbar-bg);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0.78;
+    }
+
+    .show-bar-fab:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       CONTENEDOR PRINCIPAL DE VISTAS
+    ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* =====================================================================
+       VISTA 1: PANTALLA DE APERTURA (PASE EXCLUSIVO)
+    ===================================================================== */
+    .opening-screen {
+      min-height: calc(100vh - 90px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 0.5rem;
+      animation: fadeInUp 0.65s ease both;
+    }
+
+    .opening-card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(165deg, var(--surface-primary) 0%, var(--surface-deep) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 2.5rem 1.75rem 2.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opening-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .seal-badge {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 1.25rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent-light), var(--accent) 68%);
+      color: var(--accent-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.4);
+      animation: floatSeal 3.4s ease-in-out infinite;
+      border: 2px dashed rgba(0, 0, 0, 0.25);
+      padding: 0.5rem;
+    }
+
+    [data-theme="clasico"] .seal-badge {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .seal-badge .seal-top {
+      font-size: 0.72rem;
+      line-height: 1.1;
+    }
+
+    .seal-badge .seal-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .opening-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .logo-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-cream);
+      border-radius: 16px;
+      padding: 0.85rem 1.4rem;
+      min-width: 210px;
+      min-height: 76px;
+      max-width: 100%;
+      margin: 0 auto 1.4rem;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .logo-slot img {
+      max-height: 58px;
+      max-width: 220px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-placeholder {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #1C2623;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .logo-qmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      transform: rotate(12deg);
+      flex-shrink: 0;
+    }
+
+    .opening-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      line-height: 1.12;
+      margin: 0 0 0.55rem;
+      color: var(--text-on-dark);
+    }
+
+    .opening-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 3.2vw, 1.65rem);
+      color: var(--accent-light);
+      margin: 0 0 1.85rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 100%);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 2rem;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .opening-note {
+      margin-top: 1.15rem;
+      font-size: 0.78rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* =====================================================================
+       VISTA 1B: TARJETA PRINCIPAL (DOS COLUMNAS EN LAPTOP, UNA EN CELULAR)
+    ===================================================================== */
+    .invitation-wrapper {
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .invitation-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      background: var(--surface-cream);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    @media (min-width: 920px) {
+      .invitation-grid {
+        grid-template-columns: 1.02fr 1.12fr;
+      }
+    }
+
+    /* Columna izquierda (Pase Visual) */
+    .pass-column {
+      background: linear-gradient(165deg, var(--surface-primary) 0%, var(--surface-deep) 100%);
+      color: var(--text-on-dark);
+      padding: 2rem 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-bottom: 1.5px solid var(--border-gold);
+    }
+
+    @media (min-width: 920px) {
+      .pass-column {
+        padding: 2.4rem 2.2rem;
+        border-bottom: none;
+        border-right: 1.5px solid var(--border-gold);
+      }
+    }
+
+    .pass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .pass-logo-box {
+      background: var(--surface-cream);
+      border-radius: 16px;
+      padding: 0.75rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 240px;
+      min-height: 68px;
+      margin-bottom: 1.35rem;
+      border: 1.5px solid var(--border-gold);
+    }
+
+    .pass-logo-box img {
+      max-height: 50px;
+      max-width: 200px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .pass-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      line-height: 1.16;
+      margin: 0 0 0.95rem;
+      color: var(--text-on-dark);
+    }
+
+    .pass-headline span {
+      color: var(--accent-light);
+    }
+
+    .pass-message {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-on-dark-muted);
+      margin: 0 0 1.5rem;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .detail-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .detail-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      line-height: 1.3;
+    }
+
+    .verse-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .verse-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-on-dark);
+      margin: 0 0 0.25rem;
+    }
+
+    .verse-ref {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* Columna derecha (Panel interactivo) */
+    .interactive-column {
+      background: var(--surface-cream);
+      color: var(--text-on-light);
+      padding: 1.85rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 920px) {
+      .interactive-column {
+        padding: 2.2rem 2.1rem;
+      }
+    }
+
+    /* Pestañas */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      background: var(--surface-cream-2);
+      padding: 0.38rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-on-light-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-on-light);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-card);
+      color: var(--text-on-light);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+      background: var(--surface-card);
+      border-radius: 18px;
+      padding: 1.25rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.28rem;
+      margin: 0 0 0.55rem;
+      color: var(--text-on-light);
+    }
+
+    .panel-text {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--text-on-light-muted);
+      margin: 0 0 0.8rem;
+    }
+
+    .panel-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .roles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .role-chip {
+      background: var(--chip-bg);
+      color: var(--text-on-light);
+      border: 1.5px solid var(--border-light);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .role-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .role-chip.selected {
+      background: var(--chip-selected-bg);
+      color: var(--chip-selected-text);
+      border-color: var(--chip-selected-border);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.6rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-on-light);
+      line-height: 1.45;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Formulario WhatsApp */
+    .rsvp-card {
+      background: var(--surface-card);
+      border-radius: 20px;
+      padding: 1.3rem;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-on-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background: #FCFBF8;
+      color: var(--text-on-light);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .form-textarea {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    .form-error {
+      color: #C62828;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .wa-preview-box {
+      background: var(--surface-cream-2);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #25D366;
+    }
+
+    .wa-preview-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-on-light-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .wa-preview-text {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-on-light);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, #25D366 0%, #1DA851 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 0.92rem 1.4rem;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(29, 168, 81, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(29, 168, 81, 0.35);
+    }
+
+    .celebration-box {
+      margin-top: 1rem;
+      padding: 1.1rem;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ECFDF3 0%, #D9F7E6 100%);
+      border: 1.5px solid #25D366;
+      color: #0E4B27;
+      animation: fadeInUp 0.35s ease;
+    }
+
+    .celebration-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin: 0 0 0.4rem;
+    }
+
+    .celebration-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+
+    .btn-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #1DA851;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.68rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-secondary-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #FFFFFF;
+      color: var(--text-on-light);
+      border: 1.5px solid var(--border-light);
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-warning {
+      margin-top: 0.7rem;
+      font-size: 0.79rem;
+      background: #FFF6E0;
+      border: 1px solid #E6C27A;
+      color: #5C430B;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+    }
+
+    .replay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.25rem;
+    }
+
+    .btn-link-subtle {
+      background: transparent;
+      border: none;
+      color: var(--text-on-light-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0.25rem 0;
+    }
+
+    .btn-link-subtle:hover {
+      color: var(--text-on-light);
+    }
+
+    /* =====================================================================
+       VISTA 2: FOLLETO IMPRIMIBLE (A4 - 4 MINI-FOLLETOS)
+    ===================================================================== */
+    .print-view-header {
+      max-width: 210mm;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .a4-sheet {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 8mm;
+      border-radius: 8px;
+      box-shadow: var(--shadow-elevated);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 6mm;
+    }
+
+    @media (max-width: 720px) {
+      .a4-sheet {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 1rem;
+        gap: 1rem;
+      }
+    }
+
+    .mini-flyer {
+      background: linear-gradient(165deg, var(--surface-primary) 0%, var(--surface-deep) 100%);
+      color: var(--text-on-dark);
+      border-radius: 14px;
+      border: 1.5px dashed var(--accent);
+      padding: 1rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      min-height: 132mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cut-icon {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #FFFFFF;
+      color: #444;
+      font-size: 0.78rem;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .flyer-kicker {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .flyer-logo-box {
+      background: var(--surface-cream);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.55rem;
+      border: 1px solid var(--border-gold);
+    }
+
+    .flyer-logo-box img {
+      max-height: 38px;
+      max-width: 150px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .flyer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      line-height: 1.15;
+      margin: 0 0 0.25rem;
+      color: var(--text-on-dark);
+    }
+
+    .flyer-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--accent-light);
+      margin: 0 0 0.75rem;
+    }
+
+    .flyer-qr-box {
+      width: 132px;
+      height: 132px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.45rem;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.65rem;
+    }
+
+    .flyer-qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-placeholder {
+      width: 100%;
+      height: 100%;
+      border: 1.5px dashed #999;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem;
+      color: #444;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .flyer-cta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+      margin: 0 0 0.2rem;
+    }
+
+    .flyer-church {
+      font-size: 0.7rem;
+      color: var(--accent-light);
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       VISTA 3: CONFIGURAR
+    ===================================================================== */
+    .config-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface-cream);
+      color: var(--text-on-light);
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .config-section {
+      background: var(--surface-card);
+      border-radius: 16px;
+      padding: 1.25rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 1.15rem;
+    }
+
+    .config-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      margin: 0 0 0.4rem;
+      color: var(--text-on-light);
+    }
+
+    .config-desc {
+      font-size: 0.84rem;
+      color: var(--text-on-light-muted);
+      margin: 0 0 0.9rem;
+      line-height: 1.48;
+    }
+
+    .theme-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 2px solid var(--border-light);
+      background: #FCFBF8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .theme-option.active {
+      border-color: var(--accent);
+      background: var(--surface-cream-2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch-group {
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      margin-left: -6px;
+    }
+
+    .swatch:first-child {
+      margin-left: 0;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .config-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141414;
+      color: #FFFFFF;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 80;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* =====================================================================
+       ANIMACIONES
+    ===================================================================== */
+    @keyframes floatSeal {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* =====================================================================
+       IMPRESIÓN A4 LIMPIA
+    ===================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .organizer-bar,
+      .show-bar-fab,
+      .print-view-header,
+      #particlesCanvas,
+      #confettiCanvas,
+      .toast,
+      #view-invitacion,
+      #view-configurar {
+        display: none !important;
+      }
+
+      .app-shell {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #view-folleto {
+        display: block !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        padding: 6mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: repeat(2, 1fr) !important;
+        gap: 5mm !important;
+        page-break-after: avoid;
+      }
+
+      .mini-flyer {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        min-height: 0 !important;
+        height: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="gala">
+  <!-- Partículas de fondo y confeti de celebración -->
+  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Barra superior discreta de organizador -->
+  <header class="organizer-bar" id="organizerBar">
+    <div class="organizer-bar-inner">
+      <div class="org-brand">
+        <span class="org-dot" aria-hidden="true"></span>
+        <span>Panel Organizador · Alpha</span>
+      </div>
+
+      <nav class="org-tabs" aria-label="Vistas de la aplicación">
+        <button type="button" class="org-tab-btn active" data-view-target="invitacion">Invitación Web</button>
+        <button type="button" class="org-tab-btn" data-view-target="folleto">Folleto Imprimible (A4)</button>
+        <button type="button" class="org-tab-btn" data-view-target="configurar">Configurar</button>
+      </nav>
+
+      <div class="org-actions">
+        <button type="button" class="org-ghost-btn" id="quickThemeBtn" title="Cambiar paleta de colores">
+          🎨 <span id="quickThemeLabel">Alpha Clásico</span>
+        </button>
+        <button type="button" class="org-ghost-btn" id="hideBarBtn" title="Ocultar barra para previsualizar como adolescente">
+          Ocultar barra
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Botón discreto para mostrar la barra nuevamente -->
+  <button type="button" class="show-bar-fab hidden" id="showBarFab">
+    Mostrar barra
+  </button>
+
+  <main class="app-shell">
+    <!-- =================================================================
+         VISTA 1: INVITACIÓN WEB
+    ================================================================== -->
+    <section id="view-invitacion" aria-label="Invitación Web">
+      <!-- Pantalla de apertura tipo Pase Exclusivo -->
+      <div class="opening-screen" id="openingScreen">
+        <div class="opening-card">
+          <div class="seal-badge" aria-hidden="true">
+            <span class="seal-top">1.ª GEN</span>
+            <span class="seal-main">ALPHA</span>
+          </div>
+
+          <div class="opening-kicker">Convocatoria Secreta · Equipo Alpha</div>
+
+          <div class="logo-slot" data-logo-container>
+            <div class="logo-placeholder">
+              <span class="logo-qmark" aria-hidden="true">?</span>
+              <span>Tu Logo de Alpha aquí</span>
+            </div>
+          </div>
+
+          <h1 class="opening-title">Dios te está llamando</h1>
+          <p class="opening-subtitle">¿Aceptarás el llamado?</p>
+
+          <button type="button" class="btn-primary" id="openInviteBtn">
+            Abrir mi invitación ✨
+          </button>
+
+          <p class="opening-note">Pase exclusivo para la Primera Generación</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta principal (2 columnas en laptop, 1 en celular) -->
+      <div class="invitation-wrapper hidden" id="mainInvitation">
+        <div class="invitation-grid">
+          <!-- Columna izquierda: Tarjeta visual / Pase -->
+          <div class="pass-column">
+            <div>
+              <div class="pass-badge">✦ PASE EXCLUSIVO · 1.ª GENERACIÓN</div>
+
+              <div class="pass-logo-box" data-logo-container>
+                <div class="logo-placeholder">
+                  <span class="logo-qmark" aria-hidden="true">?</span>
+                  <span>Tu Logo de Alpha aquí</span>
+                </div>
+              </div>
+
+              <h2 class="pass-headline">
+                ¡Bienvenido, <span>ALPHITA</span> de la primera Generación!
+              </h2>
+
+              <p class="pass-message">
+                Ya viviste la experiencia Alpha. Ahora Dios te invita a pasar al siguiente nivel: ser parte del equipo que abrirá puertas para que más adolescentes conozcan a Cristo. Esto será de gran bendición para tu vida y la de toda una nueva generación.
+              </p>
+
+              <div class="details-grid">
+                <div class="detail-card">
+                  <div class="detail-label">Fecha</div>
+                  <div class="detail-value" data-field="fecha">Por confirmar</div>
+                </div>
+                <div class="detail-card">
+                  <div class="detail-label">Hora</div>
+                  <div class="detail-value" data-field="hora">Por confirmar</div>
+                </div>
+                <div class="detail-card">
+                  <div class="detail-label">Lugar</div>
+                  <div class="detail-value" data-field="lugar">Por confirmar en el grupo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="verse-box">
+              <p class="verse-text">
+                “Que nadie te menosprecie por ser joven. Al contrario, que los creyentes vean en ti un ejemplo a seguir en la manera de hablar, en la conducta, y en amor, fe y pureza.”
+              </p>
+              <div class="verse-ref">1 TIMOTEO 4:12 · <span data-field="iglesia-upper">TU IGLESIA / COMUNIDAD</span></div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Panel interactivo -->
+          <div class="interactive-column">
+            <!-- 3 Pestañas -->
+            <div>
+              <div class="tabs-nav" role="tablist" aria-label="Información del llamado">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="llamado">Tu llamado</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="roles">¿Dónde encajas?</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pasos">Próximo paso</button>
+              </div>
+
+              <!-- Contenido Pestaña 1 -->
+              <div class="tab-panel active" id="tab-llamado" role="tabpanel">
+                <h3 class="panel-title">De invitado a multiplicador</h3>
+                <p class="panel-text">
+                  En tu edición de Alpha reíste, hiciste preguntas reales y conociste más de Jesús. Hoy te toca dar un paso emocionante: <strong>pasar de la silla al equipo</strong>.
+                </p>
+                <p class="panel-text">
+                  No necesitas saberlo todo ni tener respuestas perfectas. Solo necesitas un <strong>corazón dispuesto</strong>, ganas de servir y amor por los demás. Esta nueva etapa fortalecerá tu propia fe, tu carácter y tus amistades.
+                </p>
+              </div>
+
+              <!-- Contenido Pestaña 2 -->
+              <div class="tab-panel" id="tab-roles" role="tabpanel">
+                <h3 class="panel-title">Elige dónde te gustaría ayudar</h3>
+                <p class="panel-text">
+                  Puedes elegir una o varias áreas (esto se incluirá en tu mensaje de WhatsApp):
+                </p>
+                <div class="roles-grid" id="rolesGrid">
+                  <button type="button" class="role-chip" data-role="Anfitrión (Host)">Anfitrión (Host)</button>
+                  <button type="button" class="role-chip" data-role="Ayudante (Helper)">Ayudante (Helper)</button>
+                  <button type="button" class="role-chip" data-role="Hospitalidad y snacks">Hospitalidad y snacks</button>
+                  <button type="button" class="role-chip" data-role="Tech, videos y música">Tech, videos y música</button>
+                  <button type="button" class="role-chip" data-role="Equipo de oración">Equipo de oración</button>
+                  <button type="button" class="role-chip" data-role="Redes e invitaciones">Redes e invitaciones</button>
+                  <button type="button" class="role-chip" data-role="Aún no sé, quiero ayudar">Aún no sé, quiero ayudar</button>
+                </div>
+              </div>
+
+              <!-- Contenido Pestaña 3 -->
+              <div class="tab-panel" id="tab-pasos" role="tabpanel">
+                <h3 class="panel-title">Tu próximo paso en 3 momentos</h3>
+                <ul class="steps-list">
+                  <li class="step-item">
+                    <span class="step-num">1</span>
+                    <span>Escribe tu nombre abajo y elige en la pestaña anterior cómo te gustaría ayudar.</span>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">2</span>
+                    <span>Pulsa confirmar para generar y enviarnos tu mensaje oficial por WhatsApp.</span>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">3</span>
+                    <span>Te agregaremos al grupo oficial del equipo para coordinar nuestra primera reunión.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Formulario hacia WhatsApp -->
+            <div class="rsvp-card">
+              <div class="form-group">
+                <label class="form-label" for="teenName">Tu nombre y apellido *</label>
+                <input
+                  type="text"
+                  id="teenName"
+                  class="form-input"
+                  placeholder="Ej: Valentina Quispe"
+                  autocomplete="name"
+                />
+                <div class="form-error hidden" id="nameError">Por favor escribe tu nombre y apellido para confirmar.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="teenFav">¿Qué fue lo que más te gustó de tu Alpha? (opcional)</label>
+                <textarea
+                  id="teenFav"
+                  class="form-textarea"
+                  placeholder="Ej: Las conversaciones sin juzgar, la comida y los amigos que hice..."
+                ></textarea>
+              </div>
+
+              <div class="wa-preview-box">
+                <div class="wa-preview-label">Vista previa de tu mensaje para WhatsApp</div>
+                <p class="wa-preview-text" id="waPreviewText"></p>
+              </div>
+
+              <button type="button" class="btn-whatsapp" id="confirmWaBtn">
+                <span>¡Sí, acepto el llamado! Confirmar por WhatsApp</span>
+              </button>
+
+              <!-- Estado de celebración -->
+              <div class="celebration-box hidden" id="celebrationBox">
+                <h4 class="celebration-title" id="celebrationTitle">¡Qué alegría contar contigo!</h4>
+                <p style="margin:0; font-size:0.88rem; line-height:1.45;">
+                  Tu mensaje ya está listo. Toca el botón para enviarlo por WhatsApp o cópialo si estás desde una laptop.
+                </p>
+
+                <div class="celebration-actions">
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-link" id="directWaLink">
+                    Abrir WhatsApp ahora ↗
+                  </a>
+                  <button type="button" class="btn-secondary-light" id="copyMsgBtn">
+                    Copiar mensaje
+                  </button>
+                </div>
+
+                <div class="preview-warning hidden" id="placeholderWarn">
+                  <strong>Modo vista previa:</strong> El número de WhatsApp aún es de ejemplo (<code>51XXXXXXXXX</code>). Puedes configurarlo con el número real en la pestaña <strong>Configurar</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="replay-row">
+              <button type="button" class="btn-link-subtle" id="replayOpeningBtn">
+                ↺ Volver a ver el pase
+              </button>
+              <span style="font-size:0.76rem; color:var(--text-on-light-muted);" data-field="iglesia">Tu Iglesia / Comunidad</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VISTA 2: FOLLETO IMPRIMIBLE (A4)
+    ================================================================== -->
+    <section id="view-folleto" class="hidden" aria-label="Folleto Imprimible A4">
+      <div class="print-view-header">
+        <div>
+          <strong style="display:block; font-size:0.95rem;">Hoja A4 con 4 mini-folletos listos para recortar</strong>
+          <span style="font-size:0.8rem; color:var(--text-on-dark-muted);">Se sincronizan automáticamente con tu logo, código QR, iglesia y paleta activa.</span>
+        </div>
+        <button type="button" class="btn-primary" id="printFlyersBtn" style="padding:0.7rem 1.35rem; font-size:0.9rem;">
+          🖨 Imprimir folletos (4 por hoja A4)
+        </button>
+      </div>
+
+      <div class="a4-sheet" id="a4Sheet">
+        <!-- Se generan 4 folletos idénticos dinámicamente -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VISTA 3: CONFIGURAR
+    ================================================================== -->
+    <section id="view-configurar" class="hidden" aria-label="Configurar invitación">
+      <div class="config-card">
+        <h2 class="font-serif" style="margin:0 0 0.35rem; font-size:1.85rem;">Configurar Convocatoria</h2>
+        <p class="config-desc" style="margin-bottom:1.3rem;">
+          Todos los cambios que hagas aquí se reflejan en tiempo real en la Invitación Web y en los 4 Folletos Imprimibles.
+        </p>
+
+        <!-- Selector de tema -->
+        <div class="config-section">
+          <h3>Paleta visual</h3>
+          <p class="config-desc">Alterna entre los dos estilos disponibles en cualquier momento.</p>
+          <div class="theme-selector-grid">
+            <button type="button" class="theme-option active" data-set-theme="gala">
+              <div class="swatch-group" aria-hidden="true">
+                <span class="swatch" style="background:#0E4B3B;"></span>
+                <span class="swatch" style="background:#FAF5E8;"></span>
+                <span class="swatch" style="background:#D4A853;"></span>
+              </div>
+              <div>
+                <strong style="display:block; font-size:0.92rem;">Gala Verde y Dorado</strong>
+                <span style="font-size:0.78rem; color:var(--text-on-light-muted);">Elegante y festivo (por defecto)</span>
+              </div>
+            </button>
+
+            <button type="button" class="theme-option" data-set-theme="clasico">
+              <div class="swatch-group" aria-hidden="true">
+                <span class="swatch" style="background:#E02020;"></span>
+                <span class="swatch" style="background:#141414;"></span>
+                <span class="swatch" style="background:#FAF8F6;"></span>
+              </div>
+              <div>
+                <strong style="display:block; font-size:0.92rem;">Alpha Clásico</strong>
+                <span style="font-size:0.78rem; color:var(--text-on-light-muted);">Rojo vibrante, negro carbón y crema</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="config-section">
+          <h3>Logo de Alpha</h3>
+          <p class="config-desc">Sube tu logo en PNG, JPG, SVG o WebP. Se actualizará en la apertura, la invitación y los 4 folletos.</p>
+          <div class="upload-row">
+            <label class="btn-primary" style="padding:0.65rem 1.2rem; font-size:0.86rem; cursor:pointer;" for="logoUpload">
+              Subir Logo de Alpha
+            </label>
+            <input type="file" id="logoUpload" class="file-input-hidden" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+            <button type="button" class="btn-secondary-light" id="resetLogoBtn">Restaurar placeholder</button>
+          </div>
+        </div>
+
+        <!-- Código QR -->
+        <div class="config-section">
+          <h3>Código QR para los folletos</h3>
+          <p class="config-desc">
+            Sube la imagen del código QR real (PNG, JPG, SVG o WebP). <strong>Consejo:</strong> primero publica esta web para obtener tu enlace definitivo y luego genera el código QR con ese enlace antes de imprimir.
+          </p>
+          <div class="upload-row">
+            <label class="btn-primary" style="padding:0.65rem 1.2rem; font-size:0.86rem; cursor:pointer;" for="qrUpload">
+              Subir imagen de Código QR
+            </label>
+            <input type="file" id="qrUpload" class="file-input-hidden" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+            <button type="button" class="btn-secondary-light" id="resetQrBtn">Quitar QR</button>
+          </div>
+        </div>
+
+        <!-- Datos de la reunión y WhatsApp -->
+        <div class="config-section">
+          <h3>Datos del evento y contacto</h3>
+          <p class="config-desc">Personaliza la información que verán los adolescentes en su pase y en el mensaje de WhatsApp.</p>
+
+          <div class="config-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="cfgChurch">Nombre de la iglesia / comunidad</label>
+              <input type="text" id="cfgChurch" class="form-input" value="Tu Iglesia / Comunidad" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgPhone">WhatsApp (formato internacional sin + ni espacios)</label>
+              <input type="text" id="cfgPhone" class="form-input" value="51XXXXXXXXX" placeholder="Ej: 51987654321" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgDate">Fecha de la primera reunión</label>
+              <input type="text" id="cfgDate" class="form-input" value="Por confirmar" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgTime">Hora de la primera reunión</label>
+              <input type="text" id="cfgTime" class="form-input" value="Por confirmar" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="cfgPlace">Lugar de la primera reunión</label>
+            <input type="text" id="cfgPlace" class="form-input" value="Por confirmar en el grupo" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Estado global de la aplicación
+      const state = {
+        theme: 'gala',
+        logoDataUrl: null,
+        qrDataUrl: null,
+        church: 'Tu Iglesia / Comunidad',
+        phone: '51XXXXXXXXX',
+        fecha: 'Por confirmar',
+        hora: 'Por confirmar',
+        lugar: 'Por confirmar en el grupo',
+        selectedRoles: []
+      };
+
+      // Referencias DOM
+      const body = document.body;
+      const organizerBar = document.getElementById('organizerBar');
+      const hideBarBtn = document.getElementById('hideBarBtn');
+      const showBarFab = document.getElementById('showBarFab');
+      const quickThemeBtn = document.getElementById('quickThemeBtn');
+      const quickThemeLabel = document.getElementById('quickThemeLabel');
+
+      const openingScreen = document.getElementById('openingScreen');
+      const mainInvitation = document.getElementById('mainInvitation');
+      const openInviteBtn = document.getElementById('openInviteBtn');
+      const replayOpeningBtn = document.getElementById('replayOpeningBtn');
+
+      const teenNameInput = document.getElementById('teenName');
+      const teenFavInput = document.getElementById('teenFav');
+      const nameError = document.getElementById('nameError');
+      const waPreviewText = document.getElementById('waPreviewText');
+      const confirmWaBtn = document.getElementById('confirmWaBtn');
+      const celebrationBox = document.getElementById('celebrationBox');
+      const celebrationTitle = document.getElementById('celebrationTitle');
+      const directWaLink = document.getElementById('directWaLink');
+      const copyMsgBtn = document.getElementById('copyMsgBtn');
+      const placeholderWarn = document.getElementById('placeholderWarn');
+
+      const a4Sheet = document.getElementById('a4Sheet');
+      const printFlyersBtn = document.getElementById('printFlyersBtn');
+      const toastEl = document.getElementById('toast');
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      // ===================================================================
+      // NAVEGACIÓN ENTRE VISTAS
+      // ===================================================================
+      const viewButtons = document.querySelectorAll('[data-view-target]');
+      const views = {
+        invitacion: document.getElementById('view-invitacion'),
+        folleto: document.getElementById('view-folleto'),
+        configurar: document.getElementById('view-configurar')
+      };
+
+      viewButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.viewTarget;
+          viewButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          Object.keys(views).forEach((k) => {
+            views[k].classList.toggle('hidden', k !== target);
+          });
+          if (target === 'folleto') {
+            renderFlyers();
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Ocultar / mostrar barra de organizador
+      hideBarBtn.addEventListener('click', () => {
+        organizerBar.classList.add('hidden');
+        showBarFab.classList.remove('hidden');
+      });
+
+      showBarFab.addEventListener('click', () => {
+        organizerBar.classList.remove('hidden');
+        showBarFab.classList.add('hidden');
+      });
+
+      // ===================================================================
+      // TEMAS ("Gala Verde y Dorado" / "Alpha Clásico")
+      // ===================================================================
+      function applyTheme(theme) {
+        state.theme = theme === 'clasico' ? 'clasico' : 'gala';
+        body.setAttribute('data-theme', state.theme);
+        quickThemeLabel.textContent = state.theme === 'gala' ? 'Alpha Clásico' : 'Gala Verde';
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.setTheme === state.theme);
+        });
+        updateParticleColor();
+      }
+
+      quickThemeBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'gala' ? 'clasico' : 'gala');
+        showToast(state.theme === 'gala' ? 'Tema: Gala Verde y Dorado' : 'Tema: Alpha Clásico');
+      });
+
+      document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.setTheme);
+        });
+      });
+
+      // ===================================================================
+      // PANTALLA DE APERTURA
+      // ===================================================================
+      openInviteBtn.addEventListener('click', () => {
+        openingScreen.classList.add('hidden');
+        mainInvitation.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      replayOpeningBtn.addEventListener('click', () => {
+        mainInvitation.classList.add('hidden');
+        openingScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ===================================================================
+      // PESTAÑAS INTERACTIVAS Y ROLES
+      // ===================================================================
+      const tabButtons = document.querySelectorAll('[data-tab]');
+      const tabPanels = {
+        llamado: document.getElementById('tab-llamado'),
+        roles: document.getElementById('tab-roles'),
+        pasos: document.getElementById('tab-pasos')
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabButtons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+          Object.keys(tabPanels).forEach((k) => {
+            tabPanels[k].classList.toggle('active', k === target);
+          });
+        });
+      });
+
+      // Selección múltiple de roles
+      document.querySelectorAll('.role-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const role = chip.dataset.role;
+          chip.classList.toggle('selected');
+          if (state.selectedRoles.includes(role)) {
+            state.selectedRoles = state.selectedRoles.filter((r) => r !== role);
+          } else {
+            state.selectedRoles.push(role);
+          }
+          updateWaPreview();
+        });
+      });
+
+      // ===================================================================
+      // SINCRONIZACIÓN DE LOGO, QR Y TEXTOS
+      // ===================================================================
+      function renderLogoContainers() {
+        document.querySelectorAll('[data-logo-container]').forEach((container) => {
+          if (state.logoDataUrl) {
+            container.innerHTML = `<img src="${state.logoDataUrl}" alt="Logo de Alpha" />`;
+          } else {
+            container.innerHTML = `
+              <div class="logo-placeholder">
+                <span class="logo-qmark" aria-hidden="true">?</span>
+                <span>Tu Logo de Alpha aquí</span>
+              </div>
+            `;
+          }
+        });
+      }
+
+      function syncEventFields() {
+        document.querySelectorAll('[data-field="fecha"]').forEach((el) => el.textContent = state.fecha || 'Por confirmar');
+        document.querySelectorAll('[data-field="hora"]').forEach((el) => el.textContent = state.hora || 'Por confirmar');
+        document.querySelectorAll('[data-field="lugar"]').forEach((el) => el.textContent = state.lugar || 'Por confirmar en el grupo');
+        document.querySelectorAll('[data-field="iglesia"]').forEach((el) => el.textContent = state.church || 'Tu Iglesia / Comunidad');
+        document.querySelectorAll('[data-field="iglesia-upper"]').forEach((el) => el.textContent = (state.church || 'TU IGLESIA / COMUNIDAD').toUpperCase());
+      }
+
+      function renderFlyers() {
+        const logoHtml = state.logoDataUrl
+          ? `<img src="${state.logoDataUrl}" alt="Logo de Alpha" />`
+          : `<div class="logo-placeholder" style="font-size:0.78rem;"><span class="logo-qmark" style="width:26px;height:26px;font-size:1rem;">?</span><span>Tu Logo de Alpha</span></div>`;
+
+        const qrHtml = state.qrDataUrl
+          ? `<img src="${state.qrDataUrl}" alt="Código QR de invitación" />`
+          : `<div class="qr-placeholder"><span>Sube tu QR<br>en Configurar</span></div>`;
+
+        const flyerTemplate = `
+          <article class="mini-flyer">
+            <span class="cut-icon" aria-hidden="true">✂</span>
+            <div style="width:100%;">
+              <div class="flyer-kicker">CONVOCATORIA · 1.ª GENERACIÓN</div>
+              <div class="flyer-logo-box">${logoHtml}</div>
+              <h3 class="flyer-title">Dios te está llamando</h3>
+              <p class="flyer-subtitle">¿Aceptarás el llamado?</p>
+            </div>
+            <div class="flyer-qr-box">${qrHtml}</div>
+            <div>
+              <p class="flyer-cta">Escanea el código y descubre tu misión</p>
+              <div class="flyer-church">${escapeHtml(state.church || 'Tu Iglesia / Comunidad')}</div>
+            </div>
+          </article>
+        `;
+
+        a4Sheet.innerHTML = flyerTemplate.repeat(4);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ===================================================================
+      // MENSAJE DE WHATSAPP EN VIVO
+      // ===================================================================
+      function buildWaMessage() {
+        const name = teenNameInput.value.trim() || '[Tu nombre]';
+        const fav = teenFavInput.value.trim();
+        const rolesText = state.selectedRoles.length > 0
+          ? state.selectedRoles.join(', ')
+          : 'Por definir en la reunión';
+
+        let msg = `¡Hola! Soy ${name}, de la 1.ª Generación de Alpha. ✨\n`;
+        msg += `¡Sí, acepto el llamado para formar parte del equipo de las nuevas ediciones en ${state.church}!\n\n`;
+        msg += `Me gustaría ayudar en: ${rolesText}.`;
+        if (fav) {
+          msg += `\nLo que más me gustó de mi Alpha fue: "${fav}".`;
+        }
+        msg += `\n\n¡Nos vemos pronto!`;
+        return msg;
+      }
+
+      function cleanPhoneNumber(raw) {
+        return String(raw || '').replace(/[^\d]/g, '');
+      }
+
+      function updateWaPreview() {
+        waPreviewText.textContent = buildWaMessage();
+      }
+
+      teenNameInput.addEventListener('input', () => {
+        if (teenNameInput.value.trim()) {
+          nameError.classList.add('hidden');
+        }
+        updateWaPreview();
+      });
+
+      teenFavInput.addEventListener('input', updateWaPreview);
+
+      confirmWaBtn.addEventListener('click', () => {
+        const name = teenNameInput.value.trim();
+        if (!name) {
+          nameError.classList.remove('hidden');
+          teenNameInput.focus();
+          return;
+        }
+        nameError.classList.add('hidden');
+
+        const message = buildWaMessage();
+        const cleanedPhone = cleanPhoneNumber(state.phone);
+        const isPlaceholder = !cleanedPhone || state.phone.toUpperCase().includes('X');
+        const waUrl = `https://wa.me/${cleanedPhone || '51900000000'}?text=${encodeURIComponent(message)}`;
+
+        celebrationTitle.textContent = `¡Qué alegría contar contigo, ${name}!`;
+        directWaLink.href = waUrl;
+        placeholderWarn.classList.toggle('hidden', !isPlaceholder);
+        celebrationBox.classList.remove('hidden');
+
+        launchConfetti();
+        celebrationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Copiar mensaje (compatible con iframes usando execCommand)
+      copyMsgBtn.addEventListener('click', () => {
+        const text = buildWaMessage();
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Mensaje copiado al portapapeles');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente');
+        }
+        document.body.removeChild(temp);
+      });
+
+      // Imprimir folletos
+      printFlyersBtn.addEventListener('click', () => {
+        renderFlyers();
+        window.print();
+      });
+
+      // ===================================================================
+      // CONFIGURACIÓN EN VIVO
+      // ===================================================================
+      function handleFileUpload(inputEl, targetKey, successMsg) {
+        inputEl.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state[targetKey] = reader.result;
+            renderLogoContainers();
+            renderFlyers();
+            showToast(successMsg);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      handleFileUpload(document.getElementById('logoUpload'), 'logoDataUrl', 'Logo actualizado en todas las vistas');
+      handleFileUpload(document.getElementById('qrUpload'), 'qrDataUrl', 'Código QR actualizado en los 4 folletos');
+
+      document.getElementById('resetLogoBtn').addEventListener('click', () => {
+        state.logoDataUrl = null;
+        document.getElementById('logoUpload').value = '';
+        renderLogoContainers();
+        renderFlyers();
+        showToast('Placeholder de logo restaurado');
+      });
+
+      document.getElementById('resetQrBtn').addEventListener('click', () => {
+        state.qrDataUrl = null;
+        document.getElementById('qrUpload').value = '';
+        renderFlyers();
+        showToast('Código QR removido');
+      });
+
+      const cfgBindings = [
+        { id: 'cfgChurch', key: 'church' },
+        { id: 'cfgPhone', key: 'phone' },
+        { id: 'cfgDate', key: 'fecha' },
+        { id: 'cfgTime', key: 'hora' },
+        { id: 'cfgPlace', key: 'lugar' }
+      ];
+
+      cfgBindings.forEach(({ id, key }) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          state[key] = el.value.trim();
+          syncEventFields();
+          updateWaPreview();
+          renderFlyers();
+        });
+      });
+
+      // ===================================================================
+      // PARTÍCULAS LUMINOSAS SUTILES
+      // ===================================================================
+      const pCanvas = document.getElementById('particlesCanvas');
+      const pCtx = pCanvas.getContext('2d');
+      let particles = [];
+      let particleColor = '#E6C27A';
+
+      function updateParticleColor() {
+        particleColor = state.theme === 'clasico' ? '#FF4D4D' : '#E6C27A';
+      }
+
+      function resizeCanvas(canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        resizeCanvas(pCanvas);
+        const count = window.innerWidth < 600 ? 22 : 38;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * pCanvas.width,
+          y: Math.random() * pCanvas.height,
+          r: Math.random() * 2.2 + 0.8,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.2,
+          alpha: Math.random() * 0.55 + 0.15
+        }));
+      }
+
+      function animateParticles() {
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = pCanvas.height + 10;
+            p.x = Math.random() * pCanvas.width;
+          }
+          pCtx.beginPath();
+          pCtx.globalAlpha = p.alpha;
+          pCtx.fillStyle = particleColor;
+          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pCtx.fill();
+        });
+        pCtx.globalAlpha = 1;
+        requestAnimationFrame(animateParticles);
+      }
+
+      // ===================================================================
+      // CONFETI DE CELEBRACIÓN
+      // ===================================================================
+      const cCanvas = document.getElementById('confettiCanvas');
+      const cCtx = cCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRunning = false;
+
+      function launchConfetti() {
+        resizeCanvas(cCanvas);
+        const colors = state.theme === 'clasico'
+          ? ['#E02020', '#FAF8F6', '#FF4D4D', '#25D366']
+          : ['#D4A853', '#E6C27A', '#FAF5E8', '#D96B4F', '#25D366'];
+
+        confettiPieces = Array.from({ length: 85 }, () => ({
+          x: cCanvas.width * 0.5 + (Math.random() - 0.5) * 180,
+          y: cCanvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -(Math.random() * 8 + 4),
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 10,
+          life: 1
+        }));
+
+        if (!confettiRunning) {
+          confettiRunning = true;
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rotation += p.vr;
+          p.life -= 0.011;
+
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.life);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rotation * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          cCtx.restore();
+        });
+
+        confettiPieces = confettiPieces.filter((p) => p.life > 0);
+        if (confettiPieces.length > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRunning = false;
+          cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas(pCanvas);
+        resizeCanvas(cCanvas);
+      });
+
+      // Inicialización
+      window.onload = function () {
+        applyTheme('gala');
+        renderLogoContainers();
+        syncEventFields();
+        updateWaPreview();
+        renderFlyers();
+        initParticles();
+        animateParticles();
+      };
+    })();
+  </script>
+</body>
+</html>
