@@ -282,9 +282,9 @@
       width: 100%;
       max-width: 560px;
       background: linear-gradient(165deg, var(--surface-primary) 0%, var(--surface-deep) 100%);
-      border: 1.5px solid var(--border-gold);
+      border: 1px solid var(--border-gold);
       border-radius: 28px;
-      padding: 2.5rem 1.75rem 2.25rem;
+      padding: 2.25rem 1.75rem 2.1rem;
       text-align: center;
       box-shadow: var(--shadow-elevated);
       position: relative;
@@ -313,14 +313,10 @@
       justify-content: center;
       font-weight: 800;
       letter-spacing: 0.06em;
-      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 0 7px rgba(212, 168, 83, 0.28), 0 14px 32px rgba(0, 0, 0, 0.4);
       animation: floatSeal 3.4s ease-in-out infinite;
-      border: 2px dashed rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 0.5rem;
-    }
-
-    [data-theme="clasico"] .seal-badge {
-      border-color: rgba(255, 255, 255, 0.45);
     }
 
     .seal-badge .seal-top {
@@ -348,20 +344,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--surface-cream);
-      border-radius: 16px;
-      padding: 0.85rem 1.4rem;
-      min-width: 210px;
-      min-height: 76px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 0.5rem 0.9rem;
+      min-height: 64px;
       max-width: 100%;
       margin: 0 auto 1.4rem;
-      border: 1.5px solid var(--border-gold);
+      border: 1px solid rgba(212, 168, 83, 0.45);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .logo-slot img {
-      max-height: 58px;
-      max-width: 220px;
+      max-height: 68px;
+      max-width: 240px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -437,10 +432,81 @@
       transform: translateY(0);
     }
 
+    .btn-primary .btn-arrow {
+      color: #1B160C;
+      font-weight: 700;
+      font-size: 1.05em;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
     .opening-note {
       margin-top: 1.15rem;
       font-size: 0.78rem;
       color: var(--text-on-dark-muted);
+    }
+
+    @media (max-width: 480px) {
+      .opening-screen {
+        min-height: calc(100vh - 70px);
+        padding: 1rem 0.25rem;
+      }
+
+      .opening-card {
+        padding: 1.5rem 1.1rem 1.4rem;
+        border-radius: 22px;
+        max-width: 100%;
+      }
+
+      .opening-card::before {
+        inset: 6px;
+        border-radius: 16px;
+      }
+
+      .seal-badge {
+        width: 92px;
+        height: 92px;
+        margin-bottom: 1rem;
+        padding: 0.4rem;
+      }
+
+      .opening-kicker {
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        margin-bottom: 1rem;
+      }
+
+      .logo-slot {
+        min-height: 58px;
+        padding: 0.45rem 0.7rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .logo-slot img {
+        max-height: 56px;
+        max-width: 200px;
+      }
+
+      .opening-title {
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+      }
+
+      .opening-subtitle {
+        margin-bottom: 1.4rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 0.9rem 1.25rem;
+      }
+
+      .opening-note {
+        font-size: 0.72rem;
+      }
     }
 
     /* =====================================================================
@@ -968,13 +1034,13 @@
     .mini-flyer {
       background: linear-gradient(165deg, var(--surface-primary) 0%, var(--surface-deep) 100%);
       color: var(--text-on-dark);
-      border-radius: 14px;
-      border: 1.5px dashed var(--accent);
-      padding: 1rem 0.95rem;
+      border-radius: 0;
+      border: 1px dashed var(--accent);
+      padding: 0.9rem 0.85rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       text-align: center;
       position: relative;
       min-height: 132mm;
@@ -982,15 +1048,8 @@
       print-color-adjust: exact;
     }
 
-    .cut-icon {
-      position: absolute;
-      top: -10px;
-      left: 12px;
-      background: #FFFFFF;
-      color: #444;
-      font-size: 0.78rem;
-      padding: 0 4px;
-      border-radius: 4px;
+    .flyer-top {
+      width: 100%;
     }
 
     .flyer-kicker {
@@ -999,56 +1058,64 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-light);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .flyer-logo-box {
-      background: var(--surface-cream);
-      border-radius: 10px;
-      padding: 0.45rem 0.85rem;
-      min-height: 48px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 0.35rem 0.6rem;
+      min-height: 96px;
+      width: auto;
+      max-width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.55rem;
+      margin: 0 auto 0.45rem;
       border: 1px solid var(--border-gold);
     }
 
     .flyer-logo-box img {
-      max-height: 38px;
-      max-width: 150px;
+      max-height: 86px;
+      max-width: 230px;
       width: auto;
       height: auto;
       object-fit: contain;
+      display: block;
     }
 
     .flyer-title {
       font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      line-height: 1.15;
-      margin: 0 0 0.25rem;
+      font-size: 1.5rem;
+      line-height: 1.12;
+      margin: 0 0 0.15rem;
       color: var(--text-on-dark);
     }
 
     .flyer-subtitle {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--accent-light);
-      margin: 0 0 0.75rem;
+      margin: 0;
+    }
+
+    .flyer-qr-block {
+      width: 100%;
+      margin-top: 0.55rem;
     }
 
     .flyer-qr-box {
-      width: 132px;
-      height: 132px;
+      width: 178px;
+      height: 178px;
       background: #FFFFFF;
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 0.45rem;
       border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 0.65rem;
+      margin: 0 auto 0.4rem;
     }
 
     .flyer-qr-box img {
@@ -1075,17 +1142,19 @@
     }
 
     .flyer-cta {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-on-dark);
-      margin: 0 0 0.2rem;
+      margin: 0;
     }
 
     .flyer-church {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       color: var(--accent-light);
       letter-spacing: 0.04em;
       font-weight: 600;
+      margin-top: auto;
+      padding-top: 0.35rem;
     }
 
     /* =====================================================================
@@ -1294,8 +1363,8 @@
   <canvas id="particlesCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- Barra superior discreta de organizador -->
-  <header class="organizer-bar" id="organizerBar">
+  <!-- Barra superior discreta de organizador (solo visible con ?admin=1) -->
+  <header class="organizer-bar hidden" id="organizerBar">
     <div class="organizer-bar-inner">
       <div class="org-brand">
         <span class="org-dot" aria-hidden="true"></span>
@@ -1347,10 +1416,10 @@
           <p class="opening-subtitle">¿Aceptarás el llamado?</p>
 
           <button type="button" class="btn-primary" id="openInviteBtn">
-            Abrir mi invitación ✨
+            Abrir mi invitación <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
 
-          <p class="opening-note">Pase exclusivo para la Primera Generación</p>
+          <p class="opening-note">Pase exclusivo · Iglesia del Nazareno de Miramar</p>
         </div>
       </div>
 
@@ -1706,6 +1775,11 @@
       }
 
       // ===================================================================
+      // MODO PÚBLICO / MODO ORGANIZADOR (?admin=1)
+      // ===================================================================
+      const isAdminMode = new URLSearchParams(window.location.search).get('admin') === '1';
+
+      // ===================================================================
       // NAVEGACIÓN ENTRE VISTAS
       // ===================================================================
       const viewButtons = document.querySelectorAll('[data-view-target]');
@@ -1715,27 +1789,49 @@
         configurar: document.getElementById('view-configurar')
       };
 
+      function showView(target) {
+        viewButtons.forEach((b) => b.classList.toggle('active', b.dataset.viewTarget === target));
+        Object.keys(views).forEach((k) => {
+          views[k].classList.toggle('hidden', k !== target);
+        });
+        if (target === 'folleto') {
+          renderFlyers();
+        }
+      }
+
+      function initAccessMode() {
+        if (isAdminMode) {
+          organizerBar.classList.remove('hidden');
+          showBarFab.classList.add('hidden');
+        } else {
+          organizerBar.classList.add('hidden');
+          showBarFab.classList.add('hidden');
+        }
+        // La vista pública siempre inicia en la pantalla de apertura,
+        // sin restaurar pestañas previas desde localStorage.
+        showView('invitacion');
+        openingScreen.classList.remove('hidden');
+        mainInvitation.classList.add('hidden');
+        window.scrollTo(0, 0);
+      }
+
       viewButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.viewTarget;
-          viewButtons.forEach((b) => b.classList.toggle('active', b === btn));
-          Object.keys(views).forEach((k) => {
-            views[k].classList.toggle('hidden', k !== target);
-          });
-          if (target === 'folleto') {
-            renderFlyers();
-          }
+          showView(target);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
       // Ocultar / mostrar barra de organizador
       hideBarBtn.addEventListener('click', () => {
+        if (!isAdminMode) return;
         organizerBar.classList.add('hidden');
         showBarFab.classList.remove('hidden');
       });
 
       showBarFab.addEventListener('click', () => {
+        if (!isAdminMode) return;
         organizerBar.classList.remove('hidden');
         showBarFab.classList.add('hidden');
       });
@@ -1854,18 +1950,17 @@
 
         const flyerTemplate = `
           <article class="mini-flyer">
-            <span class="cut-icon" aria-hidden="true">✂</span>
-            <div style="width:100%;">
+            <div class="flyer-top">
               <div class="flyer-kicker">CONVOCATORIA · 1.ª GENERACIÓN</div>
               <div class="flyer-logo-box">${logoHtml}</div>
               <h3 class="flyer-title">Dios te está llamando</h3>
               <p class="flyer-subtitle">¿Aceptarás el llamado?</p>
             </div>
-            <div class="flyer-qr-box">${qrHtml}</div>
-            <div>
+            <div class="flyer-qr-block">
+              <div class="flyer-qr-box">${qrHtml}</div>
               <p class="flyer-cta">Escanea el código y descubre tu misión</p>
-              <div class="flyer-church">${escapeHtml(state.church || 'Iglesia del Nazareno de Miramar')}</div>
             </div>
+            <div class="flyer-church">${escapeHtml(state.church || 'Iglesia del Nazareno de Miramar')}</div>
           </article>
         `;
 
@@ -2132,6 +2227,8 @@
       });
 
       // Inicialización
+      initAccessMode();
+
       window.onload = function () {
         applyTheme('gala');
         renderLogoContainers();
