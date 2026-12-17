@@ -607,14 +607,58 @@
       font-size: 0.96rem;
       line-height: 1.65;
       color: var(--text-on-dark-muted);
-      margin: 0 0 1.5rem;
+      margin: 0 0 0.7rem;
+    }
+
+    .pass-motivator {
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--accent-light);
+      margin: 0 0 1.35rem;
+      padding-left: 0.7rem;
+      border-left: 2px solid var(--accent);
     }
 
     .details-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 0.75rem;
-      margin-bottom: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.42rem 0.9rem;
+      margin-bottom: 1.4rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .countdown-badge::before {
+      content: "⏳";
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .countdown-badge.is-live {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent-light);
+    }
+
+    .countdown-badge.is-live::before {
+      content: "✦";
     }
 
     .detail-card {
@@ -666,15 +710,16 @@
     .interactive-column {
       background: var(--surface-cream);
       color: var(--text-on-light);
-      padding: 1.85rem 1.45rem;
+      padding: 1.5rem 1.35rem;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1rem;
     }
 
     @media (min-width: 920px) {
       .interactive-column {
-        padding: 2.2rem 2.1rem;
+        padding: 1.65rem 1.8rem;
+        gap: 1rem;
       }
     }
 
@@ -682,9 +727,9 @@
     .tabs-nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.45rem;
+      gap: 0.4rem;
       background: var(--surface-cream-2);
-      padding: 0.38rem;
+      padding: 0.32rem;
       border-radius: 16px;
       border: 1px solid var(--border-light);
     }
@@ -693,7 +738,7 @@
       background: transparent;
       border: none;
       border-radius: 12px;
-      padding: 0.65rem 0.5rem;
+      padding: 0.55rem 0.5rem;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-on-light-muted);
@@ -716,7 +761,8 @@
       animation: fadeIn 0.25s ease;
       background: var(--surface-card);
       border-radius: 18px;
-      padding: 1.25rem;
+      padding: 1rem 1.15rem;
+      margin-top: 0.85rem;
       border: 1px solid var(--border-light);
     }
 
@@ -732,10 +778,10 @@
     }
 
     .panel-text {
-      font-size: 0.92rem;
-      line-height: 1.62;
+      font-size: 0.9rem;
+      line-height: 1.55;
       color: var(--text-on-light-muted);
-      margin: 0 0 0.8rem;
+      margin: 0 0 0.65rem;
     }
 
     .panel-text:last-child {
@@ -772,6 +818,22 @@
       color: var(--chip-selected-text);
       border-color: var(--chip-selected-border);
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .role-hint {
+      margin: 0.75rem 0 0;
+      padding: 0.6rem 0.8rem;
+      border-radius: 12px;
+      background: var(--surface-cream-2);
+      border-left: 3px solid var(--accent);
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: var(--text-on-light);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .role-hint:empty {
+      display: none;
     }
 
     .steps-list {
@@ -811,13 +873,13 @@
     .rsvp-card {
       background: var(--surface-card);
       border-radius: 20px;
-      padding: 1.3rem;
+      padding: 1.05rem 1.15rem;
       border: 1.5px solid var(--border-gold);
       box-shadow: var(--shadow-soft);
     }
 
     .form-group {
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.65rem;
     }
 
     .form-label {
@@ -831,7 +893,7 @@
     .form-input,
     .form-textarea {
       width: 100%;
-      padding: 0.72rem 0.9rem;
+      padding: 0.62rem 0.85rem;
       border-radius: 12px;
       border: 1.5px solid var(--border-light);
       background: #FCFBF8;
@@ -847,7 +909,7 @@
     }
 
     .form-textarea {
-      min-height: 66px;
+      min-height: 54px;
       resize: vertical;
     }
 
@@ -861,8 +923,8 @@
     .wa-preview-box {
       background: var(--surface-cream-2);
       border-radius: 14px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1rem;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.75rem;
       border-left: 4px solid #25D366;
     }
 
@@ -893,8 +955,8 @@
       color: #FFFFFF;
       border: none;
       border-radius: 999px;
-      padding: 0.92rem 1.4rem;
-      font-size: 0.96rem;
+      padding: 0.78rem 1.4rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 22px rgba(29, 168, 81, 0.28);
@@ -1436,12 +1498,14 @@
               </div>
 
               <h2 class="pass-headline">
-                ¡Bienvenido, <span>ALPHITA</span> de la primera Generación!
+                ¡Bienvenido, <span>ALPHITA</span> de la Primera Generación!
               </h2>
 
               <p class="pass-message">
                 Ya viviste la experiencia Alpha. Ahora Dios te invita a pasar al siguiente nivel: ser parte del equipo que abrirá puertas para que más adolescentes conozcan a Cristo. Esto será de gran bendición para tu vida y la de toda una nueva generación.
               </p>
+
+              <p class="pass-motivator">No necesitas experiencia previa, solo ganas de estar ahí para otros.</p>
 
               <div class="details-grid">
                 <div class="detail-card">
@@ -1450,13 +1514,15 @@
                 </div>
                 <div class="detail-card">
                   <div class="detail-label">Hora</div>
-                  <div class="detail-value" data-field="hora">7:00 p.m (Después del Culto de la Tarde)</div>
+                  <div class="detail-value" data-field="hora">7:00 p. m. (Después del Culto de la Tarde)</div>
                 </div>
                 <div class="detail-card">
                   <div class="detail-label">Lugar</div>
                   <div class="detail-value" data-field="lugar">En la iglesia</div>
                 </div>
               </div>
+
+              <div class="countdown-badge" id="countdownBadge" aria-live="polite">Calculando tiempo restante…</div>
             </div>
 
             <div class="verse-box">
@@ -1503,6 +1569,7 @@
                   <button type="button" class="role-chip" data-role="Redes e invitaciones">Redes e invitaciones</button>
                   <button type="button" class="role-chip" data-role="Aún no sé, quiero ayudar">Aún no sé, quiero ayudar</button>
                 </div>
+                <p class="role-hint" id="roleHint" aria-live="polite"></p>
               </div>
 
               <!-- Contenido Pestaña 3 -->
@@ -1701,7 +1768,7 @@
 
             <div class="form-group">
               <label class="form-label" for="cfgTime">Hora de la primera reunión</label>
-              <input type="text" id="cfgTime" class="form-input" value="7:00 p.m (Después del Culto de la Tarde)" />
+              <input type="text" id="cfgTime" class="form-input" value="7:00 p. m. (Después del Culto de la Tarde)" />
             </div>
           </div>
 
@@ -1730,7 +1797,7 @@
         church: 'Iglesia del Nazareno de Miramar',
         phone: '51990297435',
         fecha: 'Domingo 20 de Diciembre',
-        hora: '7:00 p.m (Después del Culto de la Tarde)',
+        hora: '7:00 p. m. (Después del Culto de la Tarde)',
         lugar: 'En la iglesia',
         selectedRoles: []
       };
@@ -1899,6 +1966,23 @@
         });
       });
 
+      // Microdescripciones de las áreas
+      const ROLE_DESCRIPTIONS = {
+        'Anfitrión (Host)': 'Recibes a los adolescentes, abres la conversación y haces que todos se sientan en casa.',
+        'Ayudante (Helper)': 'Apoyas al anfitrión y al equipo para que cada reunión fluya con orden y calma.',
+        'Hospitalidad y snacks': 'Preparas los snacks y la logística para que nadie pase hambre y todos se sientan cuidados.',
+        'Tech, videos y música': 'Manejas el sonido, las canciones y los videos para crear un ambiente que conecte.',
+        'Equipo de oración': 'Oras por los adolescentes y el equipo, intercediendo antes y durante cada encuentro.',
+        'Redes e invitaciones': 'Creas contenido y compartes invitaciones para que más adolescentes conozcan Alpha.',
+        'Aún no sé, quiero ayudar': 'No te preocupes: te ayudamos a descubrir tu lugar mientras sirves y aprendes en equipo.'
+      };
+      const roleHint = document.getElementById('roleHint');
+
+      function updateRoleHint(role) {
+        if (!roleHint) return;
+        roleHint.textContent = role ? (ROLE_DESCRIPTIONS[role] || '') : '';
+      }
+
       // Selección múltiple de roles
       document.querySelectorAll('.role-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
@@ -1908,6 +1992,12 @@
             state.selectedRoles = state.selectedRoles.filter((r) => r !== role);
           } else {
             state.selectedRoles.push(role);
+          }
+          if (chip.classList.contains('selected')) {
+            updateRoleHint(role);
+          } else {
+            const lastSelected = state.selectedRoles[state.selectedRoles.length - 1];
+            updateRoleHint(lastSelected || '');
           }
           updateWaPreview();
         });
@@ -1933,7 +2023,7 @@
 
       function syncEventFields() {
         document.querySelectorAll('[data-field="fecha"]').forEach((el) => el.textContent = state.fecha || 'Domingo 20 de Diciembre');
-        document.querySelectorAll('[data-field="hora"]').forEach((el) => el.textContent = state.hora || '7:00 p.m (Después del Culto de la Tarde)');
+        document.querySelectorAll('[data-field="hora"]').forEach((el) => el.textContent = state.hora || '7:00 p. m. (Después del Culto de la Tarde)');
         document.querySelectorAll('[data-field="lugar"]').forEach((el) => el.textContent = state.lugar || 'En la iglesia');
         document.querySelectorAll('[data-field="iglesia"]').forEach((el) => el.textContent = state.church || 'Iglesia del Nazareno de Miramar');
         document.querySelectorAll('[data-field="iglesia-upper"]').forEach((el) => el.textContent = (state.church || 'IGLESIA DEL NAZARENO DE MIRAMAR').toUpperCase());
@@ -1986,7 +2076,7 @@
           : 'Por definir en la reunión';
 
         let msg = `¡Hola! Soy ${name}, de la 1.ª Generación de Alpha. ✨\n`;
-        msg += `¡Sí, acepto el llamado para formar parte del equipo de las nuevas ediciones en ${state.church}!\n\n`;
+        msg += `¡Sí, acepto el llamado para formar parte del equipo de ALPHA: PRIMERA GENERACIÓN en la Iglesia del Nazareno de Miramar!\n\n`;
         msg += `Me gustaría ayudar en: ${rolesText}.`;
         if (fav) {
           msg += `\nLo que más me gustó de mi Alpha fue: "${fav}".`;
@@ -2011,6 +2101,43 @@
       });
 
       teenFavInput.addEventListener('input', updateWaPreview);
+
+      // ===================================================================
+      // CUENTA REGRESIVA DINÁMICA AL EVENTO
+      // ===================================================================
+      const EVENT_TARGET_MS = new Date('2026-12-20T19:00:00-05:00').getTime();
+      const countdownBadge = document.getElementById('countdownBadge');
+
+      function updateCountdown() {
+        if (!countdownBadge) return;
+        const diff = EVENT_TARGET_MS - Date.now();
+
+        if (diff <= 0) {
+          countdownBadge.textContent = '¡La reunión ya comenzó!';
+          countdownBadge.classList.add('is-live');
+          return;
+        }
+
+        countdownBadge.classList.remove('is-live');
+        const dayMs = 86400000;
+        const hourMs = 3600000;
+        const minMs = 60000;
+
+        if (diff >= dayMs) {
+          const days = Math.floor(diff / dayMs);
+          const hours = Math.floor((diff % dayMs) / hourMs);
+          countdownBadge.textContent = days === 1
+            ? `Falta 1 día · ${hours} h`
+            : `Faltan ${days} días · ${hours} h`;
+        } else {
+          const hours = Math.floor(diff / hourMs);
+          const mins = Math.floor((diff % hourMs) / minMs);
+          countdownBadge.textContent = `Faltan ${hours} h · ${mins} min`;
+        }
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
 
       confirmWaBtn.addEventListener('click', () => {
         const name = teenNameInput.value.trim();
