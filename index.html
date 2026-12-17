@@ -1340,10 +1340,7 @@
           <div class="opening-kicker">Convocatoria Secreta · Equipo Alpha</div>
 
           <div class="logo-slot" data-logo-container>
-            <div class="logo-placeholder">
-              <span class="logo-qmark" aria-hidden="true">?</span>
-              <span>Tu Logo de Alpha aquí</span>
-            </div>
+            <img src="logo-alpha.png" alt="Logo de Alpha" />
           </div>
 
           <h1 class="opening-title">Dios te está llamando</h1>
@@ -1366,10 +1363,7 @@
               <div class="pass-badge">✦ PASE EXCLUSIVO · 1.ª GENERACIÓN</div>
 
               <div class="pass-logo-box" data-logo-container>
-                <div class="logo-placeholder">
-                  <span class="logo-qmark" aria-hidden="true">?</span>
-                  <span>Tu Logo de Alpha aquí</span>
-                </div>
+                <img src="logo-alpha.png" alt="Logo de Alpha" />
               </div>
 
               <h2 class="pass-headline">
@@ -1383,15 +1377,15 @@
               <div class="details-grid">
                 <div class="detail-card">
                   <div class="detail-label">Fecha</div>
-                  <div class="detail-value" data-field="fecha">Por confirmar</div>
+                  <div class="detail-value" data-field="fecha">Domingo 20 de Diciembre</div>
                 </div>
                 <div class="detail-card">
                   <div class="detail-label">Hora</div>
-                  <div class="detail-value" data-field="hora">Por confirmar</div>
+                  <div class="detail-value" data-field="hora">7:00 p.m (Después del Culto de la Tarde)</div>
                 </div>
                 <div class="detail-card">
                   <div class="detail-label">Lugar</div>
-                  <div class="detail-value" data-field="lugar">Por confirmar en el grupo</div>
+                  <div class="detail-value" data-field="lugar">En la iglesia</div>
                 </div>
               </div>
             </div>
@@ -1400,7 +1394,7 @@
               <p class="verse-text">
                 “Que nadie te menosprecie por ser joven. Al contrario, que los creyentes vean en ti un ejemplo a seguir en la manera de hablar, en la conducta, y en amor, fe y pureza.”
               </p>
-              <div class="verse-ref">1 TIMOTEO 4:12 · <span data-field="iglesia-upper">TU IGLESIA / COMUNIDAD</span></div>
+              <div class="verse-ref">1 TIMOTEO 4:12 · <span data-field="iglesia-upper">IGLESIA DEL NAZARENO DE MIRAMAR</span></div>
             </div>
           </div>
 
@@ -1511,7 +1505,7 @@
                 </div>
 
                 <div class="preview-warning hidden" id="placeholderWarn">
-                  <strong>Modo vista previa:</strong> El número de WhatsApp aún es de ejemplo (<code>51XXXXXXXXX</code>). Puedes configurarlo con el número real en la pestaña <strong>Configurar</strong>.
+                  <strong>Modo vista previa:</strong> El número de WhatsApp no es válido o está vacío. Puedes configurarlo con el número real en la pestaña <strong>Configurar</strong>.
                 </div>
               </div>
             </div>
@@ -1520,7 +1514,7 @@
               <button type="button" class="btn-link-subtle" id="replayOpeningBtn">
                 ↺ Volver a ver el pase
               </button>
-              <span style="font-size:0.76rem; color:var(--text-on-light-muted);" data-field="iglesia">Tu Iglesia / Comunidad</span>
+              <span style="font-size:0.76rem; color:var(--text-on-light-muted);" data-field="iglesia">Iglesia del Nazareno de Miramar</span>
             </div>
           </div>
         </div>
@@ -1596,7 +1590,7 @@
               Subir Logo de Alpha
             </label>
             <input type="file" id="logoUpload" class="file-input-hidden" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
-            <button type="button" class="btn-secondary-light" id="resetLogoBtn">Restaurar placeholder</button>
+            <button type="button" class="btn-secondary-light" id="resetLogoBtn">Restaurar logo por defecto</button>
           </div>
         </div>
 
@@ -1611,7 +1605,7 @@
               Subir imagen de Código QR
             </label>
             <input type="file" id="qrUpload" class="file-input-hidden" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
-            <button type="button" class="btn-secondary-light" id="resetQrBtn">Quitar QR</button>
+            <button type="button" class="btn-secondary-light" id="resetQrBtn">Restaurar QR por defecto</button>
           </div>
         </div>
 
@@ -1623,28 +1617,28 @@
           <div class="config-grid-2">
             <div class="form-group">
               <label class="form-label" for="cfgChurch">Nombre de la iglesia / comunidad</label>
-              <input type="text" id="cfgChurch" class="form-input" value="Tu Iglesia / Comunidad" />
+              <input type="text" id="cfgChurch" class="form-input" value="Iglesia del Nazareno de Miramar" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="cfgPhone">WhatsApp (formato internacional sin + ni espacios)</label>
-              <input type="text" id="cfgPhone" class="form-input" value="51XXXXXXXXX" placeholder="Ej: 51987654321" />
+              <input type="text" id="cfgPhone" class="form-input" value="51990297435" placeholder="Ej: 51987654321" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="cfgDate">Fecha de la primera reunión</label>
-              <input type="text" id="cfgDate" class="form-input" value="Por confirmar" />
+              <input type="text" id="cfgDate" class="form-input" value="Domingo 20 de Diciembre" />
             </div>
 
             <div class="form-group">
               <label class="form-label" for="cfgTime">Hora de la primera reunión</label>
-              <input type="text" id="cfgTime" class="form-input" value="Por confirmar" />
+              <input type="text" id="cfgTime" class="form-input" value="7:00 p.m (Después del Culto de la Tarde)" />
             </div>
           </div>
 
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" for="cfgPlace">Lugar de la primera reunión</label>
-            <input type="text" id="cfgPlace" class="form-input" value="Por confirmar en el grupo" />
+            <input type="text" id="cfgPlace" class="form-input" value="En la iglesia" />
           </div>
         </div>
       </div>
@@ -1658,15 +1652,17 @@
       'use strict';
 
       // Estado global de la aplicación
+      const DEFAULT_LOGO = 'logo-alpha.png';
+      const DEFAULT_QR = 'qr-alpha.png';
       const state = {
         theme: 'gala',
-        logoDataUrl: null,
-        qrDataUrl: null,
-        church: 'Tu Iglesia / Comunidad',
-        phone: '51XXXXXXXXX',
-        fecha: 'Por confirmar',
-        hora: 'Por confirmar',
-        lugar: 'Por confirmar en el grupo',
+        logoDataUrl: DEFAULT_LOGO,
+        qrDataUrl: DEFAULT_QR,
+        church: 'Iglesia del Nazareno de Miramar',
+        phone: '51990297435',
+        fecha: 'Domingo 20 de Diciembre',
+        hora: '7:00 p.m (Después del Culto de la Tarde)',
+        lugar: 'En la iglesia',
         selectedRoles: []
       };
 
@@ -1840,11 +1836,11 @@
       }
 
       function syncEventFields() {
-        document.querySelectorAll('[data-field="fecha"]').forEach((el) => el.textContent = state.fecha || 'Por confirmar');
-        document.querySelectorAll('[data-field="hora"]').forEach((el) => el.textContent = state.hora || 'Por confirmar');
-        document.querySelectorAll('[data-field="lugar"]').forEach((el) => el.textContent = state.lugar || 'Por confirmar en el grupo');
-        document.querySelectorAll('[data-field="iglesia"]').forEach((el) => el.textContent = state.church || 'Tu Iglesia / Comunidad');
-        document.querySelectorAll('[data-field="iglesia-upper"]').forEach((el) => el.textContent = (state.church || 'TU IGLESIA / COMUNIDAD').toUpperCase());
+        document.querySelectorAll('[data-field="fecha"]').forEach((el) => el.textContent = state.fecha || 'Domingo 20 de Diciembre');
+        document.querySelectorAll('[data-field="hora"]').forEach((el) => el.textContent = state.hora || '7:00 p.m (Después del Culto de la Tarde)');
+        document.querySelectorAll('[data-field="lugar"]').forEach((el) => el.textContent = state.lugar || 'En la iglesia');
+        document.querySelectorAll('[data-field="iglesia"]').forEach((el) => el.textContent = state.church || 'Iglesia del Nazareno de Miramar');
+        document.querySelectorAll('[data-field="iglesia-upper"]').forEach((el) => el.textContent = (state.church || 'IGLESIA DEL NAZARENO DE MIRAMAR').toUpperCase());
       }
 
       function renderFlyers() {
@@ -1868,7 +1864,7 @@
             <div class="flyer-qr-box">${qrHtml}</div>
             <div>
               <p class="flyer-cta">Escanea el código y descubre tu misión</p>
-              <div class="flyer-church">${escapeHtml(state.church || 'Tu Iglesia / Comunidad')}</div>
+              <div class="flyer-church">${escapeHtml(state.church || 'Iglesia del Nazareno de Miramar')}</div>
             </div>
           </article>
         `;
@@ -1990,18 +1986,18 @@
       handleFileUpload(document.getElementById('qrUpload'), 'qrDataUrl', 'Código QR actualizado en los 4 folletos');
 
       document.getElementById('resetLogoBtn').addEventListener('click', () => {
-        state.logoDataUrl = null;
+        state.logoDataUrl = DEFAULT_LOGO;
         document.getElementById('logoUpload').value = '';
         renderLogoContainers();
         renderFlyers();
-        showToast('Placeholder de logo restaurado');
+        showToast('Logo por defecto restaurado');
       });
 
       document.getElementById('resetQrBtn').addEventListener('click', () => {
-        state.qrDataUrl = null;
+        state.qrDataUrl = DEFAULT_QR;
         document.getElementById('qrUpload').value = '';
         renderFlyers();
-        showToast('Código QR removido');
+        showToast('Código QR por defecto restaurado');
       });
 
       const cfgBindings = [
